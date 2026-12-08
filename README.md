@@ -171,6 +171,12 @@ docker compose down -v
 - Container health checks
 - Application troubleshooting through container logs
 
+## Application Screenshot
+
+### Task Management Dashboard
+
+![Task Management Dashboard](screenshots/dashboard.png)
+
 ## Author
 
 **Sagar Biradar**
