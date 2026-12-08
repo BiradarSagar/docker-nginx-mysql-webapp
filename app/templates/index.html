@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Task Management System</h1>
+            <p>Manage your daily tasks efficiently</p>
+        </header>
+
+        <section class="task-form">
+            <h2>Add New Task</h2>
+
+            <form action="/add" method="POST">
+                <input type="text" name="title"
+                       placeholder="Enter task title" required>
+
+                <textarea name="description"
+                          placeholder="Enter task description"></textarea>
+
+                <button type="submit">Add Task</button>
+            </form>
+        </section>
+
+        <section class="task-list">
+            <h2>My Tasks</h2>
+
+            {% if tasks %}
+                {% for task in tasks %}
+                <div class="task-card">
+
+                    <h3>{{ task.title }}</h3>
+                    <p>{{ task.description or 'No description' }}</p>
+
+                    <p class="status">
+                        Status: <strong>{{ task.status }}</strong>
+                    </p>
+
+                    <div class="actions">
+
+                        <form action="/update/{{ task.id }}" method="POST">
+                            <select name="status">
+                                <option value="Pending"
+                                    {% if task.status == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if task.status == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Completed"
+                                    {% if task.status == 'Completed' %}selected{% endif %}>
+                                    Completed
+                                </option>
+                            </select>
+
+                            <button type="submit">Update</button>
+                        </form>
+
+                        <form action="/delete/{{ task.id }}" method="POST">
+                            <button type="submit" class="delete">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No tasks available. Add your first task!</p>
+            {% endif %}
+
+        </section>
+
+    </div>
+
+</body>
+</html>
