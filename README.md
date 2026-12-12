@@ -182,3 +182,5 @@ docker compose down -v
 **Sagar Biradar**
 
 - GitHub: https://github.com/BiradarSagar
+
+- Jenkins Poll SCM Practical 5 - Testing automatic build trigger.
