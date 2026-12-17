@@ -184,3 +184,9 @@ docker compose down -v
 - GitHub: https://github.com/BiradarSagar
 
 - Jenkins Poll SCM Practical 5 - Testing automatic build trigger.
+- ## Jenkins Poll SCM Testing
+
+This change is created to test automatic
+Jenkins build triggering through Poll SCM.
+
+Test Number: 2
